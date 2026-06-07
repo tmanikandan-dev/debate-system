@@ -1,0 +1,36 @@
+# ===========================================================================
+# docker-compose.yml — one-command local deployment.
+#   docker compose up --build
+#
+# Backend  -> http://localhost:8000
+# Frontend -> http://localhost:3000
+#
+# Provide your API key via a root-level .env file (see .env.example).
+# ===========================================================================
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: debate-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: debate-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      # Point the React app at the backend container.
+      - REACT_APP_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    restart: unless-stopped

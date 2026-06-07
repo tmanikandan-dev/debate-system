@@ -1,0 +1,25 @@
+# ---------------------------------------------------------------------------
+# Multi-Agent Research Debate System - Backend Dependencies
+# Python 3.10+
+# ---------------------------------------------------------------------------
+
+# Web framework + ASGI server
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+
+# Data validation
+pydantic==2.10.3
+
+# Environment variables
+python-dotenv==1.0.1
+
+# Multi-agent orchestration
+langgraph==0.2.53
+langchain-core==0.3.21
+
+# LLM provider SDKs (LangChain integrations)
+langchain-openai==0.2.10
+langchain-anthropic==0.3.0
+
+# Rate limiting middleware for FastAPI
+slowapi==0.1.9

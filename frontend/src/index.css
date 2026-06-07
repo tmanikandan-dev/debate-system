@@ -1,0 +1,68 @@
+/* ---------------------------------------------------------------------------
+   index.css — global resets and CSS variables for light/dark themes.
+   The actual component styling lives in App.css.
+---------------------------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.55;
+}
+
+/* ----- Theme variables ----- */
+:root {
+  /* Light theme (default) */
+  --bg: #f4f6fb;
+  --bg-elev: #ffffff;
+  --text: #1a1d29;
+  --text-muted: #5b6178;
+  --border: #e3e7f0;
+  --accent: #5b6cff;
+  --accent-hover: #4a59e0;
+  --shadow: 0 6px 24px rgba(20, 24, 60, 0.08);
+
+  /* Agent accent colors */
+  --optimist: #22b07d;
+  --critic: #e0556b;
+  --fact: #2f93d4;
+  --judge: #9b5de5;
+}
+
+[data-theme="dark"] {
+  --bg: #0e1018;
+  --bg-elev: #181b27;
+  --text: #eef0f7;
+  --text-muted: #9aa0b5;
+  --border: #272b3a;
+  --accent: #7b8aff;
+  --accent-hover: #97a3ff;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+
+  --optimist: #2fd39a;
+  --critic: #ff6b82;
+  --fact: #54aef0;
+  --judge: #b983ff;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
